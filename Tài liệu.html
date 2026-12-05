@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kho Tài Liệu Sinh Viên Kinh Tế - EconShare</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">Nhan share</a>
+            <button class="btn-upload" onclick="openModal()">+ Chia sẻ tài liệu</button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Thư Viện Tài Liệu Sinh Viên Kinh Tế</h1>
+        <p>Tổng hợp giáo trình, slide bài giảng, đề cương ôn tập và bài tập giải chi tiết các môn đại cương & cơ sở ngành.</p>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Tìm tên môn học, đề cương, giáo trình hoặc từ khóa..." onkeyup="filterDocs()">
+        </div>
+    </section>
+
+    <main class="container">
+        <!-- Bộ lọc 6 môn học khối Kinh tế -->
+        <div class="filters">
+            <button class="filter-btn active" onclick="setCategory('all', this)">Tất cả</button>
+            <button class="filter-btn" onclick="setCategory('Triết học', this)">Triết học</button>
+            <button class="filter-btn" onclick="setCategory('Toán cao cấp', this)">Toán cao cấp</button>
+            <button class="filter-btn" onclick="setCategory('Nguyên lý kế toán', this)">Nguyên lý kế toán</button>
+            <button class="filter-btn" onclick="setCategory('Quản trị học', this)">Quản trị học</button>
+            <button class="filter-btn" onclick="setCategory('Pháp luật đại cương', this)">Pháp luật đại cương</button>
+            <button class="filter-btn" onclick="setCategory('Kinh tế vi mô', this)">Kinh tế vi mô</button>
+        </div>
+
+        <div class="doc-grid" id="docGrid">
+            <!-- 1. Triết học -->
+            <div class="doc-card" data-category="Triết học">
+                <div>
+                    <div class="doc-header">
+                        <span class="badge pdf">PDF</span>
+                        <span class="category-tag">Triết học</span>
+                    </div>
+                    <h3 class="doc-title">Giáo trình & Đề cương ôn thi Triết học Mác - Lênin</h3>
+                    <p class="doc-desc">Tổng hợp hệ thống câu hỏi tự luận, sơ đồ tư duy các quy luật cơ bản và cặp phạm trù triết học.</p>
+                </div>
+                <div class="doc-footer">
+                    <span></span>
+                    <a href="https://drive.google.com/file/d/19qPFhAzKv87lo3FEE-E3wGkNdatVpRd8/view?usp=sharing" download class="btn-download">Xem</a>
+                </div>
+            </div>
+
+            <!-- 2. Toán cao cấp -->
+            <div class="doc-card" data-category="Toán cao cấp">
+                <div>
+                    <div class="doc-header">
+                        <span class="badge pdf">PDF</span>
+                        <span class="category-tag">Toán cao cấp</span>
+                    </div>
+                    <h3 class="doc-title">Bài tập Giải tích & Đại số tuyến tính (Toán cao cấp C1, C2)</h3>
+                    <p class="doc-desc">Tổng hợp dạng bài ma trận, định thức, đạo hàm riêng, tích phân và ứng dụng phân tích biên trong kinh tế.</p>
+                </div>
+                <div class="doc-footer">
+                    <span></span>
+                    <a href="https://drive.google.com/file/d/1VQd-AxkNcJBML7KyJfXejh0d6Pv2u4j_/view?usp=sharing">Xem</a>
+                </div>
+            </div>
+
+            <!-- 3. Nguyên lý kế toán -->
+            <div class="doc-card" data-category="Nguyên lý kế toán">
+                <div>
+                    <div class="doc-header">
+                        <span class="badge docx">DOCX</span>
+                        <span class="category-tag">Nguyên lý kế toán</span>
+                    </div>
+                    <h3 class="doc-title">Hệ thống tài khoản & Bài tập định khoản Nguyên lý kế toán</h3>
+                    <p class="doc-desc">Hướng dẫn lập bảng cân đối kế toán, định khoản các nghiệp vụ kinh tế phát sinh và tính giá thành.</p>
+                </div>
+                <div class="doc-footer">
+                    <span></span>
+                    <a href="https://drive.google.com/file/d/1wfGudghb2Lqn2jWmPP5IugmmPAN2hMfK/view?usp=sharing" download class="btn-download">Xem</a>
+                </div>
+            </div>
+
+            <!-- 4. Quản trị học -->
+            <div class="doc-card" data-category="Quản trị học">
+                <div>
+                    <div class="doc-header">
+                        <span class="badge pptx">PPTX</span>
+                        <span class="category-tag">Quản trị học</span>
+                    </div>
+                    <h3 class="doc-title">Slide Bài giảng Quản trị học & Bài tập tình huống (Case Study)</h3>
+                    <p class="doc-desc">Phân tích 4 chức năng quản trị: Hoạch định, Tổ chức, Lãnh đạo, Kiểm soát và mô hình SWOT.</p>
+                </div>
+                <div class="doc-footer">
+                    <span></span>
+                    <a href="https://drive.google.com/file/d/13fwhmKO-HCL_-WPXMZUBz_XxX3nVlS1b/view?usp=sharing" download class="btn-download">Xem</a>
+                </div>
+            </div>
+
+            <!-- 5. Pháp luật đại cương -->
+            <div class="doc-card" data-category="Pháp luật đại cương">
+                <div>
+                    <div class="doc-header">
+                        <span class="badge pdf">PDF</span>
+                        <span class="category-tag">Pháp luật đại cương</span>
+                    </div>
+                    <h3 class="doc-title">Ngân hàng câu hỏi trắc nghiệm & Bài tập tình huống Pháp luật đại cương</h3>
+                    <p class="doc-desc">Tóm tắt kiến thức về Nhà nước, hệ thống pháp luật, vi phạm pháp luật, trách nhiệm pháp lý và luật dân sự.</p>
+                </div>
+                <div class="doc-footer">
+                    <span></span>
+                    <a href="https://drive.google.com/file/d/1p3_R84RyZOEnxSg17qlSfLulfr934HVB/view?usp=sharing" download class="btn-download">Xem</a>
+                </div>
+            </div>
+
+            <!-- 6. Kinh tế vi mô -->
+            <div class="doc-card" data-category="Kinh tế vi mô">
+                <div>
+                    <div class="doc-header">
+                        <span class="badge pdf">PDF</span>
+                        <span class="category-tag">Kinh tế vi mô</span>
+                    </div>
+                    <h3 class="doc-title">Tóm tắt công thức & Đề thi mẫu Kinh tế vi mô có đáp án</h3>
+                    <p class="doc-desc">Tổng hợp công thức tính độ co giãn cung cầu, thặng dư tiêu dùng, lý thuyết hành vi người tiêu dùng và cấu trúc thị trường.</p>
+                </div>
+                <div class="doc-footer">
+                    <span></span>
+                    <a href="https://drive.google.com/file/d/1JMenQ6OjyI--dyqf4mLW76yE4pTh7mS0/view?usp=sharing">Xem</a>
+</body>
+</html>                    
